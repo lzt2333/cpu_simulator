@@ -1,0 +1,90 @@
+环境要求
+操作系统: Windows 10/11, Linux, macOS
+
+编译器: GCC (MinGW on Windows)
+
+依赖库: 标准C库 (stdio.h, stdlib.h, stdint.h, stdbool.h)
+
+内存: 至少 128MB 可用内存
+
+存储: 至少 1MB 可用空间
+
+编译方法
+Windows 系统
+bash
+# 使用 MinGW GCC 编译
+gcc cpu_simulator.c -o cpu_sim.exe
+
+# 或者使用 Visual Studio 开发者命令提示符
+cl cpu_simulator.c /Fe:cpu_sim.exe
+Linux/macOS 系统
+bash
+# 使用 GCC 编译
+gcc cpu_simulator.c -o cpu_sim
+
+# 添加可执行权限
+chmod +x cpu_sim
+运行方法
+基本运行
+bash
+# Windows
+.\cpu_sim.exe
+
+# Linux/macOS  
+./cpu_sim
+程序交互流程
+启动程序后，输入 N 的值（测试用例推荐：5）
+
+选择测试程序：
+
+输入 1 运行累加程序（计算 1+2+...+N）
+
+输入 2 运行阶乘程序（计算 N!）
+
+测试用例
+测试用例 1：累加程序 (N=5)
+输入：
+
+text
+请输入 N 的值：5
+选择测试程序：1. 累加  2. 阶乘 ：1
+预期输出：
+
+text
+累加 1~5 的结果：15
+期望结果：15
+测试用例 2：阶乘程序 (N=5)
+输入：
+
+text
+请输入 N 的值：5
+选择测试程序：1. 累加  2. 阶乘 ：2
+预期输出：
+
+text
+5 的阶乘结果：120
+期望结果：120
+测试用例 3：边界测试 (N=0)
+输入：
+
+text
+请输入 N 的值：0
+选择测试程序：1. 累加  2. 阶乘 ：1
+预期输出：
+
+text
+累加 1~0 的结果：0
+期望结果：0
+故障排除
+常见问题
+编译错误：确保已安装 GCC 编译器
+
+运行闪退：在命令行中运行，不要双击可执行文件
+
+输入错误：确保输入整数，不要输入字母或其他字符
+
+调试模式
+如需查看详细执行过程，可将 main 函数中的 trace 变量改为 true：
+
+c
+bool trace = true;  // 开启执行轨迹
